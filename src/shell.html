@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231357cb' rx='9' width='32' height='32'/%3E%3Cpath stroke='white' stroke-width='3' fill='none' d='M7 7h18M7 25h18M16 7v18'/%3E%3C/svg%3E">
+<title>湖北工业大学 · 数字孪生校园</title>
+<style>/*INLINE_THEME*/</style>
+</head>
+<body>
+<header id="top">
+  <button type="button" id="brand" data-do="about" aria-label="湖北工业大学学校概况"><span class="signature"></span></button>
+  <h1>数字孪生校园</h1>
+  <nav aria-label="主要功能" id="nav"></nav>
+  <div class="utilities">
+    <button id="weather" data-do="weather" aria-label="查看武汉天气数据来源"></button>
+    <time id="time"></time>
+    <button class="iconbtn" data-do="help" id="helpkey" aria-label="操作帮助"></button>
+    <button class="iconbtn" data-do="fullscreen" id="fskey" aria-label="进入全屏"></button>
+  </div>
+</header>
+<main id="stage" aria-label="校园地图">
+  <div id="scene">
+    <canvas class="webgl" role="application" aria-label="三维校园模型，方向键移动，A 和 D 旋转，W 和 S 调整俯仰，加减号缩放" tabindex="0"></canvas>
+    <canvas class="flat" role="application" aria-label="二维校园地图，方向键移动，加减号缩放" tabindex="0" hidden></canvas>
+    <div id="annotations"></div>
+    <div id="measureOverlay" hidden></div>
+    <i id="tracker" aria-hidden="true" hidden></i>
+    <div id="hovername" hidden></div>
+    <div id="progress"><div class="loader"><div class="load-logo"></div><b>湖北工业大学</b><span>正在构建校园场景…</span></div></div>
+  </div>
+  <aside id="side" aria-label="校园浏览">
+    <div class="panel search" id="searchWrap">
+      <label for="keyword" id="lookup"><span class="sr">搜索校园地点</span></label>
+      <input id="keyword" placeholder="搜索建筑、场馆或景点" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <kbd id="short">/</kbd><button id="cancel" data-do="clear" aria-label="清空搜索" hidden></button>
+    </div>
+    <div id="pane" class="panel"></div>
+    <button type="button" id="unfold" class="panel" data-do="expand" hidden></button>
+  </aside>
+  <div id="corner"></div>
+  <div id="dockWrap">
+    <div id="popover" class="panel" hidden></div>
+    <div class="panel" id="dock"></div>
+  </div>
+  <div id="player" class="panel" hidden></div>
+  <div id="localView" class="panel" hidden>
+    <canvas width="420" height="246" aria-hidden="true"></canvas>
+    <div><b id="roadName"></b><span id="roadRemaining"></span></div>
+    <div class="lookHint">拖动看四周 · 点击播放继续前进</div>
+  </div>
+  <div id="legend" class="panel" hidden></div>
+  <div id="scale" aria-hidden="true"><span></span><i></i></div>
+  <div id="credits"><button data-do="sources">模型说明</button><span>·</span><a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请在启用 JavaScript 的浏览器中打开校园模型。</noscript>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle" closedby="any"></dialog>
+<script>/*INLINE_JS*/</script>
+</body>
+</html>

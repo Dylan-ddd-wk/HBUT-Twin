@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>湖北工业大学数字孪生校园 · 图文指南</title>
+<style>
+:root{font:16px/1.75 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#172e49;background:#fff;--blue:#1057ca;--edge:#d9e2ed}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,ol{margin:0}
+img{max-width:100%;display:block}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ef9225;outline-offset:5px}
+a:hover{color:#003082}
+nav,.spread,footer{width:min(1200px,91vw);margin-inline:auto}
+nav{display:flex;align-items:center;gap:24px;min-height:84px}
+nav img{width:183px;filter:brightness(0) saturate(100%) invert(21%) sepia(92%) saturate(1226%) hue-rotate(178deg) brightness(86%)}
+nav>span{border-left:1px solid var(--edge);padding-left:23px;font-size:18px;font-weight:650}
+nav a{margin-left:auto;white-space:nowrap;text-decoration:none;font-weight:600}
+.spread{display:grid;grid-template-columns:.82fr 1.38fr;gap:clamp(27px,4.4vw,68px);align-items:center;padding-block:clamp(34px,5vw,76px);border-bottom:1px solid var(--edge)}
+.spread:nth-child(even){grid-template-columns:1.38fr .82fr}
+.spread:nth-child(even) figure{grid-column:1;grid-row:1}
+.intro{background:linear-gradient(115deg,#f3f8ff 5%,#e6f0fa 60%,#e1eeee 100%)}
+.intro .spread{grid-template-columns:.77fr 1.34fr;border:0;padding-block:clamp(42px,6vw,90px)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.09em;color:var(--blue);font-weight:700}
+.kicker:before{content:"";display:block;width:26px;height:3px;background:#236cda}
+h1{font-size:clamp(32px,3.44vw,55px);line-height:1.25;margin:13px 0 20px;letter-spacing:-.03em}
+h2{font-size:clamp(22px,2.03vw,34px);line-height:1.39;letter-spacing:-.02em;margin:10px 0 18px}
+p,li{color:#3e5772;font-size:clamp(14px,1.16vw,17px)}
+ol{padding-left:1.25em}
+li{margin-bottom:.58em;padding-left:5px}
+li::marker{font-weight:650;color:var(--blue)}
+strong{color:#163456}
+figure{position:relative}
+figure img{border-radius:13px;border:1px solid #cad8e7;box-shadow:0 9px 36px #244c7519;width:100%;height:auto}
+figure a{display:block;border-radius:13px}
+figure a:hover img{border-color:#5189dc}
+figcaption{margin-top:11px;font-size:13px;color:#536c85;line-height:1.65}
+figcaption:before{content:"";display:inline-block;vertical-align:middle;width:4px;height:12px;background:#84a7d0;margin-right:9px}
+.open{display:inline-flex;gap:14px;align-items:center;padding:10px 23px;background:#155add;color:#fff;border-radius:9px;text-decoration:none;font-weight:600;margin-top:22px;box-shadow:0 5px 12px #236ce422}
+.open:after{content:"↗";font-family:"Segoe UI Symbol",sans-serif}
+.open:hover{background:#0b44ab;color:#fff}
+.linkrow{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:17px}
+.linkrow a{font-size:15px;font-weight:600}
+.note{font-size:13px;color:#516e87;margin-top:15px}
+.resource{background:#f3f7fb}
+footer{padding:50px 0 36px}
+footer p{font-size:14px}
+footer p+p{margin-top:15px}
+code{font:500 .91em Consolas,monospace;overflow-wrap:anywhere;color:#153f6d}
+@media(max-width:760px){
+ nav{gap:12px;min-height:60px}nav img{width:132px}nav>span{font-size:13px;padding-left:12px}nav a{font-size:13px}
+ .spread,.spread:nth-child(even),.intro .spread{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-block:32px}
+ h1{font-size:36px}.kicker{font-size:13px}
+ footer{padding-block:30px}
+}
+@media(max-width:432px){nav>span{display:none}}
+@media print{
+ @page{size:A4 landscape;margin:13mm}
+ :root{print-color-adjust:exact}
+ nav{min-height:60px}
+ .spread,.spread:nth-child(even),.intro .spread{width:100%;display:grid;grid-template-columns:36% 61%;gap:3%;break-inside:avoid;break-after:page;padding-block:24px;border:0}
+ .spread:nth-child(even) figure{grid-column:2}
+ .intro .spread,main .spread{min-height:139mm}
+ .spread:last-of-type{break-after:auto}
+ .intro{background:none}.resource{break-before:page}
+ p,li{font-size:11pt}figure img{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="项目入口"><img src="assets/logo.png" alt="湖北工业大学"><span>数字孪生校园使用指南</span><a href="dist/index.html">进入校园 ↗</a></nav>
+<header class="intro">
+<div class="spread">
+ <div><div class="kicker">武汉 · 南李路校园</div>
+ <h1>从东门出发，<br>走进三维湖工大</h1>
+ <p>在地图上找一栋楼，沿着晨曦路看校园，再切换到运行监测，观察楼宇数据随时段变化。</p>
+ <a class="open" href="dist/index.html">打开数字校园</a>
+ <p class="note">进入网页后可离线使用。返回本页请按浏览器后退键。图片也可以点击，直接打开对应场景。</p>
+ </div>
+ <figure><a href="dist/index.html"><img src="guide/home.jpg" alt="打开三维校园总览"></a></figure>
+</div>
+</header>
+<main>
+<section class="spread">
+ <div><div class="kicker">01　校园总览</div>
+ <h2>找建筑，看实景</h2>
+ <ol>
+ <li>在搜索框输入“图书馆”或“电气楼”，按回车飞到该地点。也可以直接点击建筑或地图上的名称。</li>
+ <li>按住鼠标左键平移，按住右键旋转，滚轮缩放。按 <strong>H</strong> 回到全景。触屏上用单指平移、双指缩放或旋转。</li>
+ <li>点详情顶部的照片放大查看。下方的资料链接可在联网时打开校方原页。</li>
+ </ol>
+ <div class="linkrow"><a href="dist/index.html#place/lib">图书馆</a><a href="dist/index.html#place/electric">电气楼</a><a href="dist/index.html#place/steam">蒸汽机车</a></div>
+ </div>
+ <figure><a href="dist/index.html#place/lib"><img src="guide/library.jpg" alt="定位到图书馆"></a><figcaption>模型按校方资料估算建筑形体，实景照片可用于外观对照。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">02　校园漫游</div>
+ <h2>选一条六站导览线</h2>
+ <p><strong>湖工初印象</strong>从校门出发，经过教一楼、行政楼和图书馆广场，到达中区操场。</p>
+ <p style="margin-top:12px"><strong>工业与创新</strong>串联电气楼、机械楼、双创中心与工业文化长廊。<strong>巡司河畔</strong>带你从水岸看桥梁和生活区。</p>
+ <p class="note">播放时可点击上一站、下一站或左侧站名跳转。手动拖动镜头会暂停。手机上可展开收起的面板查看所有站点。</p>
+ <div class="linkrow"><a href="dist/index.html#tour">选择漫游线路</a></div>
+ </div>
+ <figure><a href="dist/index.html#tour"><img src="guide/tour.jpg" alt="打开校园漫游线路选择"></a><figcaption>三条主题线路各有六站，可逐站查看，也可自动播放。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">03　路线规划</div>
+ <h2>从东门到图书馆</h2>
+ <p>选择起点与终点，或点击地图上的建筑来更换终点。点双向箭头可交换方向。路线面板右上角的下载按钮会保存 GeoJSON。</p>
+ <p style="margin-top:12px">示例依次经过<strong>厚德桥、晨曦路、图书馆广场</strong>。按每分钟 75 米估算，约 550 米，步行约 8 分钟。</p>
+ <div class="linkrow"><a href="dist/index.html#route/gate/lib">查看示例路线</a><a href="dist/index.html#route/electric/solar">电气楼到太阳能大楼</a></div>
+ </div>
+ <figure><a href="dist/index.html#route/gate/lib"><img src="guide/route.jpg" alt="打开东门至图书馆的路线规划"></a><figcaption>路线基于示意路网。门禁、施工和实际可通行条件以现场为准。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">04　沿路漫游</div>
+ <h2>沿晨曦路看教一楼</h2>
+ <ol>
+ <li>点击<strong>沿路漫游</strong>，观察左上角的小地图、路名和剩余距离。此处的示例链接暂停在全程 18% 的位置。</li>
+ <li>按住画面拖动可以环顾。回到路线方向可点定位按钮。按播放键继续，点击倍速按钮切换速度。</li>
+ <li>拖动底部进度条可跳到指定路段。切换到<strong>俯瞰</strong>看自己的位置。按 Esc 返回路线规划。</li>
+ </ol>
+ <div class="linkrow"><a href="dist/index.html#street/gate/lib">进入晨曦路</a></div>
+ </div>
+ <figure><a href="dist/index.html#street/gate/lib"><img src="guide/street.jpg" alt="打开沿路漫游并暂停在晨曦路"></a><figcaption>低视角相机高约 3.65 米。为便于演示，默认行进速度快于实际步行速度。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">05　运行监测</div>
+ <h2>观察 35 个点位的日变化</h2>
+ <ol>
+ <li>在<strong>用电、人数和温度</strong>之间切换，拖动时段滑块或播放全天。地图颜色与图例一起变化。</li>
+ <li>点排名中的楼名，或在下拉列表里选择一栋楼。点<strong>查看逐时数据</strong>获取具体数值。</li>
+ <li>功率单位是 kW，人数按点位相加，室内温度取上报点位的平均值。图中为模拟数据。</li>
+ </ol>
+ <div class="linkrow"><a href="dist/index.html#data">查看楼宇监测</a><a href="dist/index.html#data/electric">电气楼运行数据</a></div>
+ </div>
+ <figure><a href="dist/index.html#data"><img src="guide/monitor.jpg" alt="打开楼宇模拟运行监测"></a><figcaption>图中展示 15 时的功率分布。进入页面时会默认选中武汉当前小时。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">06　楼宇数据接入</div>
+ <h2>试着换一组读数</h2>
+ <p>在运行监测面板中点击<strong>模拟数据</strong>或<strong>接入数据</strong>，再选“选择文件”。先试 <code>data/demo-small.json</code>。文件只包含 3 栋楼和 4 个时段，其他时段会显示无记录。</p>
+ <p style="margin-top:12px">点<strong>切换到模拟数据</strong>可恢复全日示例。接入外部系统前，按点位表核对编号。接口格式、本机动态示例及 30 秒轮询方法详见 README.md。</p>
+ <div class="linkrow"><a href="data/demo-day.csv" download>全天示例 CSV</a><a href="data/demo-small.json" download>部分时段 JSON</a><a href="data/building-ids.csv" download>点位表</a></div>
+ </div>
+ <figure><a href="dist/index.html#data/electric"><img src="guide/electric.jpg" alt="打开电气楼模拟数据"></a><figcaption>电气楼单楼示例，图中数值由模型合成。导入的文件仅在本页处理。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">07　日照与模型导出</div>
+ <h2>查看灯光，保存模型</h2>
+ <p>点击底部的<strong>日景</strong>，试着切换早晨、黄昏和夜景。日期和时刻控制太阳方向。相机图标可以保存当前模型画面。</p>
+ <p style="margin-top:12px">右下角的<strong>模型说明</strong>里有资料来源和导出按钮。GLB 适合在 Blender 中继续编辑。GeoJSON 适合导入地图软件。测量工具可单独导出所画的折线与多边形。</p>
+ <div class="linkrow"><a href="dist/index.html#night">打开夜景</a><a href="dist/index.html#map">打开平面图</a><a href="dist/index.html#model">查看模型说明</a></div>
+ </div>
+ <figure><a href="dist/index.html#night"><img src="guide/night.jpg" alt="打开校园夜景"></a><figcaption>夜间开灯为视觉效果。导出的 GLB 保存静态日景模型。</figcaption></figure>
+</section>
+</main>
+<div class="resource">
+<footer>
+ <h2>模型范围与资料</h2>
+ <p>适合在较新的 Edge 或 Chrome 中运行。打开项目请先完整解压。支持 WebGL 2 时可浏览三维校园，缺少图形加速时自动进入二维地图。建议在电脑上生成 GLB。移动设备可用触控操作查看。</p>
+ <p>本项目独立制作，基于<a href="https://www.hbut.edu.cn/xyfw/xydt.htm">校方校园地图</a>、<a href="https://www.hbut.edu.cn/xxgk/xxjj.htm">学校简介</a>、学校建筑影像和开放地理数据重建，未经实地测绘。校园监测未连接校内系统。使用外部数据前请核实授权，只导入匿名汇总信息。</p>
+ <p>空间数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，按 ODbL 1.0 提供。联网天气由 <a href="https://open-meteo.com/">Open-Meteo</a> 提供。校名图样、校徽和实景照片归相应权利人。对外展示前请核实授权。完整出处见 <a href="SOURCES.md">SOURCES.md</a>。</p>
+ <div class="linkrow"><a href="README.md">开发和接口说明</a><a href="data/places.csv" download>地点坐标表</a><a href="data/routes.csv" download>路线估算表</a><a href="data/campus.geojson" download>校园 GeoJSON</a></div>
+ <a class="open" href="dist/index.html">进入数字校园</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "hbut-twin",
+  "version": "1.0.0",
+  "description": "湖北工业大学校园数字孪生 · 离线交互展示与数据联动",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node tools/feed.mjs",
+    "data": "node tools/export-data.mjs",
+    "build": "node build.mjs",
+    "check:desktop": "node tools/check-browser.cjs axe",
+    "check:mobile": "node tools/check-browser.cjs phone axe",
+    "check:map": "node tools/check-browser.cjs flat",
+    "check:live": "node tools/check-browser.cjs feed",
+    "check:glb": "node tools/check-glb.cjs",
+    "video:proof": "node tools/reel.cjs",
+    "video:render": "node tools/reel.cjs encode"
+  },
+  "type": "module",
+  "dependencies": {
+    "lucide": "0.544.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.25.11",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.66.1"
+  },
+  "private": true
+}

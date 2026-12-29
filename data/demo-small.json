@@ -1,0 +1,86 @@
+[
+  {
+    "id": "lib",
+    "hour": 8,
+    "power_kw": 182.4,
+    "people": 634,
+    "temp_c": 22
+  },
+  {
+    "id": "lib",
+    "hour": 9,
+    "power_kw": 238.5,
+    "people": 1056,
+    "temp_c": 22.8
+  },
+  {
+    "id": "lib",
+    "hour": 11,
+    "power_kw": 287.6,
+    "people": 1313,
+    "temp_c": 24
+  },
+  {
+    "id": "lib",
+    "hour": 15,
+    "power_kw": 353.9,
+    "people": 1626,
+    "temp_c": 25.4
+  },
+  {
+    "id": "t1",
+    "hour": 8,
+    "power_kw": 116.6,
+    "people": 760,
+    "temp_c": 23.4
+  },
+  {
+    "id": "t1",
+    "hour": 9,
+    "power_kw": 143.8,
+    "people": 998,
+    "temp_c": 24.2
+  },
+  {
+    "id": "t1",
+    "hour": 11,
+    "power_kw": 119,
+    "people": 647,
+    "temp_c": 24.7
+  },
+  {
+    "id": "t1",
+    "hour": 15,
+    "power_kw": 157.3,
+    "people": 898,
+    "temp_c": 26.1
+  },
+  {
+    "id": "admin",
+    "hour": 8,
+    "power_kw": 54.6,
+    "people": 80,
+    "temp_c": 21
+  },
+  {
+    "id": "admin",
+    "hour": 9,
+    "power_kw": 81.1,
+    "people": 184,
+    "temp_c": 22
+  },
+  {
+    "id": "admin",
+    "hour": 11,
+    "power_kw": 85.2,
+    "people": 174,
+    "temp_c": 22.8
+  },
+  {
+    "id": "admin",
+    "hour": 15,
+    "power_kw": 104.2,
+    "people": 210,
+    "temp_c": 24.4
+  }
+]

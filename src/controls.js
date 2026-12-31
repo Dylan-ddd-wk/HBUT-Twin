@@ -55,6 +55,7 @@ export function shell(){
   $('#lookup').insertAdjacentHTML('beforeend',icon('Search',21));
   $('#cancel').innerHTML=icon('X',18);
   $('#corner').innerHTML=compass()+`<div class="panel toolbox">${mini('zoomIn','Plus','放大','zoom')+mini('zoomOut','Minus','缩小','zoom')+mini('home','Scan','回到全景（H）','reset')+mini('locate','LocateFixed','重新定位选中地点','locate')+mini('measure','Ruler','地图测量','ruler')}</div>`;
+  $('#corner').insertAdjacentHTML('beforeend',`<button type="button" class="pan-entrance" data-do="immersive" title="Blender 全景漫游" aria-label="全景漫游">${icon('Orbit',21)}<span>全景</span></button>`);
   $('#dock').innerHTML=`<div class="segment" role="group" aria-label="地图视角">
     <button data-do="model" aria-pressed="true" title="切换三维模型">3D</button><button data-do="plan" aria-pressed="false" title="切换二维地图">2D</button>
     </div><span class="split"></span>

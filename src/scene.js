@@ -2,6 +2,10 @@ import * as T from 'three';
 import {reference} from './geo.js';
 import {nightLights} from './lights.js';
 import {skyDome,pavement} from './atmosphere.js';
+import {probes} from './reflections.js';
+import envMaps from 'campus:reflections';
+import {installStudio,tintStudio} from './studio.js';
+import {installForest} from './forest.js';
 import {solar,wuhanDate} from './sun.js';
 import site from './site.json' with {type:'json'};
 import {Kit,clamp,makeCanvas,planeAt,randomFrom} from './geometry.js';
@@ -26,8 +30,10 @@ function fitHome(width,height) {
   return {x:-4,z:251,y:6,framing:1,range:tall?Math.min(2900,Math.max(1160,920*height/width)):Math.max(1030,1470*height/width),
     yaw:-.41,pitch:.685};
 }
-function buildScene(scene) {
+function buildScene(scene,invalidate) {
   const kit=new Kit(scene);
+  kit.probes=probes(envMaps,invalidate);
+  kit.refreshDetails=()=>tintStudio(kit);
   const arch=new Architecture(kit);
   arch.build(site);
   bridges(kit,site);culture(kit);sportsBuildings(kit,arch);
@@ -36,6 +42,7 @@ function buildScene(scene) {
   const trees=plant(kit,g,site);
   furnishings(kit,site,g);
   kit.compile();
+  installStudio(kit);
   pavement(groundMeshes(scene,g.canvas).material);
   const bed=new T.Mesh(new T.PlaneGeometry(9600,9600),new T.MeshLambertMaterial({color:0xe4ecee}));
   bed.rotation.x=-PI/2;bed.position.y=-.07;bed.receiveShadow=true;scene.add(bed);
@@ -80,12 +87,15 @@ export class CampusView {
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.mapSize.set(this.isSmall()?2048:4096,this.isSmall()?2048:4096);
     sun.shadow.normalBias=.29;sun.shadow.bias=-.00012;sun.shadow.radius=2;sun.castShadow=true;
-    this.model=buildScene(this.scene);
+    this.model=buildScene(this.scene,()=>this.invalidate());
     this.kit=this.model.kit;
+    this.sky.material.uniforms.skyImage=this.kit.probes.field;
+    this.sky.material.uniforms.skyDusk=this.kit.probes.fieldDusk;
     this.night=nightLights(this.kit);this.scene.add(this.night);
     this.solarDate=wuhanDate();
     this.park=this.kit.meshes.filter(m=>['leaves','leaves2','pine','trunk'].includes(m.name));
     this.treesOn=true;this.contextOn=true;
+    installForest(this,envMaps.trees);
     this.routeGroup=new T.Group();this.scene.add(this.routeGroup);
     this.flatBase=null;
     this.resize();
@@ -218,6 +228,7 @@ export class CampusView {
     const direction=day?new T.Vector3(...pos.direction):new T.Vector3(-.95,1.45,.42).normalize();
     this.sun.position.copy(direction.multiplyScalar(1440)).add(this.sun.target.position);
     if(this.renderer)this.renderer.shadowMap.needsUpdate=true;
+    this.kit.probes.light.value=day?.32+.68*strength:0;
     this.kit.setView({day});
     this.kit.meshes.forEach(m=>{if(m.name==='lamp')m.material.color.set(day?0xf5f3e6:0xffcb57)});
     this.invalidate()

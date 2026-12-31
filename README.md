@@ -1,14 +1,53 @@
-# 湖北工业大学 · 数字孪生校园
+# 湖北工业大学 · 数字孪生校园 · Blender 版
+
+[下载完整项目 ZIP](https://github.com/Dylan-ddd-wk/HBUT-Twin/archive/refs/heads/main.zip) · [高清单文件网页](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/dist/index.html?download=1) · [轻量单文件网页](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/dist/mobile.html?download=1) · [24 秒校园漫游](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/film/HBUT.mp4?download=1) · [Blender 工程](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/blender/HBUT.blend?download=1)
+
+**首次体验**建议下载完整项目，解压后双击 `START.html`。只想逛校园，可以单独下载一个网页，用 Edge 或 Chrome 打开。如果浏览器显示源码，请将文件另存为 `.html` 后打开。
+
+![图书馆广场与校训石，左侧为日景，右侧为暮色。两幅画面来自同一台 Blender Cycles 相机。](guide/compare.jpg)
+
+在 8 个地点环顾校园，拖动分界线比较日景与暮色，或切换到三维地图规划路线。项目包含 16 张 4K 渲染图、16 张 6K 全景图，以及带有材质、相机和漫游动画的可编辑 Blender 工程。
 
 这是一个可在浏览器本地运行的校园三维展示与楼宇数据联动项目。范围以武汉市洪山区南李路 28 号校园为主，含教学区、生活区、两处操场、巡司河和四座桥。资料整理于 2026 年 12 月。
 
 ## 直接运行
 
-解压后用桌面版 Edge 或 Chrome 打开 **dist/index.html** 即可进入校园。也可以从 [START.html](START.html) 打开图文指南，点击示例直达指定视角。单独交付的校园 HTML 与 dist/index.html 内容相同。模型、图标、照片和交互程序均已内嵌，无需安装依赖。没有 WebGL 2 时，系统自动打开二维地图。
+打开 [dist/index.html](dist/index.html) 即可从东门进入校园。模型、图标、照片、渲染图和交互程序都已内嵌。看全景、看图和浏览模型无需安装 Blender。没有 WebGL 2 时可以切换日暮定帧、比较光照和使用二维地图。
 
-推荐先从校园总览进入“开始校园漫游”，再在路线规划里查看东门至图书馆的路线，最后切换到运行监测，拖动时段查看楼宇颜色变化。
+打开 [START.html](START.html) 可看图文操作指南、选择机位、取用原图或打开工程。推荐先看[东门全景](dist/index.html#360/gate)，再到[图书馆广场](dist/index.html#compare/axis)拖动分界线，最后沿着[巡司河](dist/index.html#360dusk/river)转一圈。
 
-## 浏览与操作
+设备内存有限时可用 [轻量版网页](dist/mobile.html)。它保留原有交互和地图，全景图降至 3072 × 1536，定帧降至 1920 × 1080。只看建筑画面时可以直接打开 [校园光影](renders/index.html)，点图查看对应的 4K 原始 PNG。
+
+## 全景与建筑渲染
+
+8 处机位各有日景和暮色。全景和定帧由 Blender Cycles 独立渲染，两种光照的相机位置完全对应。全景与定帧的取景位置因构图需要可能不同。两组浏览方式都能在同一视角切换光照或左右对比。夜景用灯和明暗分布均为演示设计。
+
+原始全景 JPG 和网页下载的单幅全景 WebP 内含 [GPano 全景信息](https://developers.google.com/streetview/spherical-metadata)，记录投影方式、视角和估算朝向。支持相应格式的查看器可读取这些参数。如果打开后看到一张横向展开图，请用项目的全景入口浏览。对比模式下载的是取景画面。
+
+| 操作 | 效果 |
+| --- | --- |
+| 360° 全景 | 拖动或按方向键环顾，滚轮、双指或加减号缩放。双击或按 Home 复位。图钉可显示跳转位置和方位图。黄色圆点是机位，扇形表示视野范围，北向在上 |
+| 定帧 | 切换到建筑摄影机视角，双击放大，按住拖动检查细节 |
+| 日景、暮色、对比 | 切换时尽量保留视角与缩放。拖动分界线，左侧日景，右侧暮色。聚焦滑杆后也可用方向键调整 |
+| 实景 | 查看对应的校方照片和原始出处。点照片放大。拍摄时间、视角和建筑状态可能不同 |
+| 下载 | 单一光照保存完整 WebP。全景对比保存当前取景，定帧对比按分界位置保存整幅图。下方目录保留原始 JPG 和 PNG |
+| Page Up / Page Down、I、Esc | 切换地点、隐藏或恢复控件、逐层退出。拖动对比滑杆时 Page Up 和 Page Down 改为调整分界线 |
+| 定位、三维地图 | 定位打开对应建筑信息。进入地图后可自由移动、规划路线、测量或查看楼宇数据 |
+
+直接链接可组合机位编号。全景使用 `#360/gate`、`#360dusk/gate`、`#360compare/gate`，定帧使用 `#render/gate`、`#dusk/gate`、`#compare/gate`。其他编号为 `first`、`electric`、`axis`、`library`、`field`、`river`、`aerial`。网址带 `#home` 时直接进入校园地图。
+
+| 路径 | 内容 |
+| --- | --- |
+| [blender/HBUT.blend](blender/HBUT.blend) | 可编辑的双场景 Blender 工程，含建模、光照、相机与漫游时间轴。贴图已打包 |
+| [blender/README.md](blender/README.md) | 切换机位、重新出图、生成动画与重建模型的步骤 |
+| `renders/`、`renders/dusk/` | 日景和暮色各 8 张 3840 × 2160 PNG |
+| `panoramas/`、`panoramas/dusk/` | 日景和暮色各 8 张 6144 × 3072 等距柱状投影 JPG，配有相机坐标 |
+| [models/HBUT-Map.glb](models/HBUT-Map.glb) | 从网页导出的便携静态模型，含 Blender 提取的地标细节 |
+| [film/HBUT.mp4](film/HBUT.mp4) | Cycles 实际移动相机拍摄的 24 秒无声校园漫游，1920 × 1080，25 帧/秒 |
+
+网页中的 3D 地图使用 Three.js 实时绘制。`media/landmarks.bin.gz` 保存从 Blender 提取的立面、标识、校训石、河岸等 8 组几何和绿化位置。玻璃和水面的反射取样自校园全景，树冠使用 8 类植被、每类 4 个观察方向的透明渲染图。三维地图内的日期、日照和楼宇数据不会改变离线渲染图。
+
+## 三维地图与楼宇数据
 
 | 入口 | 可以做什么 |
 | --- | --- |
@@ -79,7 +118,7 @@ electric,8,84.1,152,24
 npm run demo
 ```
 
-1. 打开 [本地演示网页](http://127.0.0.1:8787/)。
+1. 打开 [本地演示网页](http://127.0.0.1:8787/#home)。
 2. 进入“运行监测”，点击“模拟数据”，在只读接口中填写 `http://127.0.0.1:8787/readings` 并点击“连接接口”。
 3. 看到“模拟接口”即连接成功。示例按武汉时间生成当天截至当前小时的数据，当前时段的数值会小幅变化。约 30 秒后可以看到更新时间改变。
 4. 选择“切换到模拟数据”可断开连接。在终端按 Ctrl+C 停止服务。服务只监听 127.0.0.1，仅暴露示例页面及读数接口。
@@ -100,16 +139,18 @@ npm run build
 - `src/routes.js` 负责路网与路径，`travel.js` 控制沿路镜头和随行小地图，`atmosphere.js` 实现天空与铺装细节。`telemetry.js` 保存模拟参数及数据校验。`monitor.js` 管理监测界面、导入和轮询。`tools/feed.mjs` 是本地演示服务。
 - `src/shell.html`、`app.js`、`controls.js`、`markers.js`、`measure.js`、`panels.js`、`ui.js` 及 CSS 实现网页。`src/exporter.js` 在本地生成 GLB。构建脚本把资源内嵌到 `dist/index.html`，无需 CDN。
 - `test/campus.test.mjs` 包含地点引用、路线、测量、坐标、日照、数据导入与本机接口的自动检查。构建使用的依赖版本以 `package-lock.json` 为准。
+- `src/immersive.js` 和 `src/lens.js` 实现全景投影、机位跳转、实景参照、日暮对比与保存。`src/studio.js`、`forest.js`、`reflections.js` 把 Blender 资产用于地图。`test/studio.test.mjs` 核对投影、相机、网格索引和植被记录。
+- 交付的 `media/` 已可直接打包。如果修改渲染原图，请安装带 WebP 编码的 FFmpeg，运行 `npm run media`、`npm run check:media`、`npm run build`。只更新网页界面时直接运行 `npm run build`。
 
 ## 将建筑模型导入其他软件
 
-下载页面“模型说明”里的 GLB，或直接使用单独交付的校园模型。在 Blender 中选择“文件 → 导入 → glTF 2.0”，切换至材质预览查看顶点色与贴图。文件按片区和地点分组，以米为单位，采用标准 glTF 的 Y 轴向上约定。路面、河流与球场标线主要保存在地面贴图中。GLB 保留静态建筑及标识，网页交互、动态阴影、实时数据与校外浅色体块由网页实现。
+在 Blender 中继续精修时直接打开 `blender/HBUT.blend`。其他软件可读取 `models/HBUT-Map.glb`，也可在“模型说明”中导出该版本。模型按片区和地点分组，以米为单位，采用 glTF 的 Y 轴向上约定。GLB 保留顶点色、地面贴图、建筑及标识，省略了部分远景、Cycles 灯光、复杂材质、漫游动画和动态数据。使用脚本重建校园时，`blender/Site.blend` 提供场地、建筑材质和植栽定位。
 
 局部坐标原点在图书馆附近，参考经纬度为 114.3014669°E、30.4825253°N。X 正方向为北偏西 7.52°，Z 正方向为东偏北 7.52°。在源代码中，平面坐标数组顺序为 [x, z]。GeoJSON 采用经度在前、纬度在后的顺序。坐标换算是校园范围的近似平面处理。
 
 ## 测试和演示视频
 
-这些命令供维护项目时使用。主网页只需双击打开。源码包内含图文指南、网页、建模代码、素材、示例数据及下列脚本。大体积 GLB 和 MP4 单独交付，也可以在本机重新生成。
+这些命令供维护项目时使用。完整版包含工程、网页、图文指南、素材、原图、便携模型、短片、示例数据和脚本。主网页只需双击打开。
 
 在项目根目录完成 `npm ci` 和 `npm run build` 后，按需执行下表命令。浏览器脚本默认使用本机安装的 Microsoft Edge。若使用 Chrome，可先在 PowerShell 中运行 `$env:BROWSER_CHANNEL = "chrome"`。脚本使用临时浏览器环境，输出默认保存到 `artifacts/`，同名检查结果会更新。
 
@@ -120,15 +161,22 @@ npm run build
 | npm run check:mobile | 390 × 844 触控视口模拟及 axe-core 自动检查。真机表现仍取决于设备 |
 | npm run check:map | 模拟不支持 WebGL 2，验证二维地图及数据功能 |
 | npm run check:live | 在本机临时端口连接模拟接口，等待一次 30 秒更新并断开 |
-| npm run check:glb | 从网页导出 campus.glb，使用 glTF Validator 验证格式，随后重新载入并保存检查画面 |
+| npm run check:tour | 检查全景、定帧、日暮对比、照片、触屏、下载、无 WebGL 后备及无障碍特性 |
+| npm run check:media | 检查双时段机位坐标与 32 张原图、网页媒体、植被图集的尺寸 |
+| npm run build:mobile | 从 32 张原图制作较小的单文件网页，依赖 FFmpeg |
+| npm run check:guide | 检查指南、影集、资源路径、无障碍标签与影片播放 |
+| npm run check:responsive | 在 23 种窗口尺寸下检查全景按钮、连续跳转、朝向保留与 WebGL 中断后的定帧切换 |
+| python tools/audit-images.py | 解码原图，检查尺寸、分块亮度与接缝，记录到 artifacts/master-check.json |
+| npm run check:glb | 从网页导出 HBUT-Map.glb，使用 glTF Validator 验证格式，随后重新载入并保存检查画面 |
 | node tools/guide-pictures.cjs | 更新 guide/ 内的指南插图，核对示例链接，另存总览图 |
 | npm run video:proof | 预览 15 个分镜，结果为 movie-proof.jpg |
 | npm run video:render | 逐帧生成 54 秒无声漫游，结果为 movie.mp4，共 1,620 帧，1920 × 1080，30 帧/秒 |
 
-视频脚本使用与网页相同的程序化场景，镜头和字幕均在 `tools/reel.js` 里设置。只在编码 MP4 时需要另行安装带 libx264 的 FFmpeg。可将其加入 PATH，或先在当前 PowerShell 窗口将环境变量 `FFMPEG_PATH` 设为本机 ffmpeg.exe 的绝对路径。
+表中 `video:proof`、`video:render` 生成的是额外的 54 秒网页漫游，镜头和字幕在 `tools/reel.js` 设置。24 秒 Cycles 短片使用 Blender 的第二个场景，详见 [Blender 说明](blender/README.md)。编码 MP4 时使用带 libx264 的 FFmpeg，可将其加入 PATH，或先在 PowerShell 中将环境变量 `FFMPEG_PATH` 设为本机 ffmpeg.exe 的绝对路径。
 
 ## 常见问题
 
+- 下载中断或担心文件损坏时，可以用 [SHA256SUMS.txt](SHA256SUMS.txt) 核对文件。Windows 用户可在解压后的项目根目录用 PowerShell 运行 `Get-FileHash .\blender\HBUT.blend -Algorithm SHA256`，与清单中同名文件的摘要比较，字母大小写不影响结果。
 - 只有二维图时，请确认已在支持 WebGL 2 的浏览器中打开网页，并检查浏览器图形加速设置。在不支持三维的设备上，搜索、路线、测量与楼宇数据仍可使用。
 - 打开项目包后看不到图片时，请先完整解压。复制给另一台设备时，可以只复制 `dist/index.html`，也可以保留整个目录以便使用图文指南。
 - 连接失败时，请先确认示例服务已启动且地址端口一致。用服务提供的本机网址打开演示页，可使示例页面与接口同源。使用其他数据源时，请核对授权、跨域设置和字段格式。
@@ -140,4 +188,5 @@ npm run build
 - `assets/`、`guide/` 中的校名、校徽、校方实景照片等素材权益归原权利人所有，**不包含在 MIT 许可范围内**。本项目仅出于展示与学习目的引用并保留了来源；如需再使用、公开部署或二次分发，请自行向权利人确认授权。出处见 [SOURCES.md](SOURCES.md)。
 - 空间参考数据来自 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，本项目整理的派生物（包括 `src/site.json`、`data/campus.geojson` 等）按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 - 第三方软件依赖（Three.js、Lucide、esbuild、Playwright、axe-core、glTF Validator 等）的许可证文本保留在 `licenses/` 目录。
+- Blender 环境光与铺装纹理采用 [Poly Haven](https://polyhaven.com/license) 的 CC0 资源，具体图名与链接见 [SOURCES.md](SOURCES.md)。
 - 页面中的楼宇运行数据、天气、路线时间、阴影等均为演示用途的合成或估算结果，不代表学校真实运行数据，不得用于测绘、施工、安防、应急或实际出行依据。

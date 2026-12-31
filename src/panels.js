@@ -1,4 +1,5 @@
 import {byId,places,featured,categories,tours} from './places.js';
+import {cameraFor} from './immersive.js';
 import {icon,assets,heading,placeCard,btn,mini,selectPlaces,ext,esc,metersLabel} from './ui.js';
 
 export const modes={home:['校园总览','Map'],tour:['校园漫游','Orbit'],route:['路线规划','Route'],data:['运行监测','Activity']};
@@ -24,6 +25,7 @@ export function overview(s,list){
     </section>`;
 }
 export function detail(p,mon){
+  const lens=cameraFor(p.id);
   const [cat,color]=categories[p.cat];
   const image=p.photo?
     `<button class="pic" data-do="photo:${p.id}"><img src="${assets[p.photo]}" alt="${p.photoLabel||p.name}的实景照片"><span>${icon('Expand',14)}${p.photoLabel||'查看实景'}</span></button>`:'';
@@ -32,6 +34,7 @@ export function detail(p,mon){
       ${image}
       <div class="pane-content place-desc">
         <div class="photo-placeholder" style="--pin:${color}">${icon(p.icon,18)} ${p.zone} · ${p.kind}</div>
+        ${lens?`<button class="link360" data-do="immersive:${lens}">${icon('Orbit',17)}查看 Blender 全景${icon('ChevronRight',17)}</button>`:''}
         <p>${p.about}</p>
         ${p.facts?`<div class="tags">${p.facts.map(f=>'<span class="tag">'+f+'</span>').join('')}</div>`:''}
         <div class="info-link"><span>资料来源</span>${ext(p.source)}</div>

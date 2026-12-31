@@ -5,19 +5,20 @@ const path=require('node:path'),fs=require('node:fs'),assert=require('node:asser
 (async()=>{
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
  try{
-  const page=await browser.newPage({locale:'zh-CN',reducedMotion:'reduce',viewport:{width:1536,height:936}});
+  const page=await browser.newPage({locale:'zh-CN',reducedMotion:'reduce',viewport:{width:1536,height:936},offline:true});
+  page.setDefaultTimeout(25000);
   const warnings=[];
   page.on('pageerror',e=>warnings.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')warnings.push(m.text().slice(0,220))});
-  const app=pathToFileURL(path.resolve('dist/index.html')).href;
+  const app=pathToFileURL(path.resolve(process.env.HTML||'dist/index.html')).href;
   await page.context().setOffline(true);
   fs.mkdirSync('guide',{recursive:true});fs.mkdirSync('artifacts',{recursive:true});
   const loc=selector=>page.locator(selector).first();
   const click=key=>page.locator('[data-do="'+key+'"]:visible').first().click({timeout:4500});
   const picture=async (hash,name,selector,content,prepare)=>{
-    await page.goto(app+(hash?'#'+hash:''));
+    await page.goto(app+'#'+(hash||'home'));
     await page.waitForSelector('#progress[hidden]',{state:'attached',timeout:30000});
-    await page.waitForSelector(selector,{timeout:7300});
+    await page.waitForSelector(selector,{timeout:17000});
     if(prepare)await prepare();
     await page.waitForTimeout(370);await page.mouse.move(1,1);
     const label=await loc(selector).innerText();
@@ -28,6 +29,11 @@ const path=require('node:path'),fs=require('node:fs'),assert=require('node:asser
     console.log(name,label.substring(0,22))
   };
   await picture('','home','.phead h2','校园导览');
+  const ready=()=>page.waitForSelector('#dialog[open] .pan-stage:not(.switching)',{timeout:30000});
+  await picture('360/gate','panorama','#dialogTitle','东门',ready);
+  await picture('compare/axis','compare','#dialogTitle','图书馆广场',ready);
+  await picture('360compare/library','dual','#dialogTitle','图书馆',ready);
+  await picture('360dusk/river','river','#dialogTitle','巡司河畔',ready);
   await picture('place/lib','library','.phead h2','图书馆');
   await picture('tour','tour','.phead h2','校园漫游');
   await picture('route/gate/lib','route','.distance','550');

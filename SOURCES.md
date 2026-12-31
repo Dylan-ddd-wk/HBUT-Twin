@@ -53,7 +53,25 @@
 - 35 个楼宇或建筑群的功率、人数和温度由 `src/telemetry.js` 按不同用途、时段和系数生成。演示接口加入小幅时间变化。示例没有使用学校实测能耗、个人定位或门禁数据。导入数据时，以使用者提供的合法汇总记录为准。
 - 步行时间、路线长度、测量结果、动画、夜间亮灯状态、绿化和校外配景均为示意或计算值。
 
+## Blender 建模、光照与材质
+
+东门参照档案馆所列的 2014 年主校门及 12.2 米高、30.8 米宽的尺度。图书馆参照档案馆新馆影像、学校简介和广场照片。教一楼、电气楼参考校园中轴与楼群侧翼的公开照片。巡司河参考学校新闻网所述景观带与亭台关系。相关校方链接见上方表格。校名与楼名字样通过系统字体生成几何，窗格、幕墙、雨篷、亭子、栈道、周围城市天际线和植被均为艺术化重建。实景参照小窗中的校方照片与渲染画面分开标示。
+
+项目使用 [Blender](https://www.blender.org/) 和内置 Cycles 生成 4K 定帧、6K 全景、植被图集及漫游画面。全景由模型摄影机在八个位置渲染，未在校内实地拍摄全景。灯光、植被、建筑开窗、天空和倒影用于展示，不能反映校内实时状况。网页的实时地图对高精度几何、贴图和反射做了简化。
+
+下列 HDRI 和材质贴图取自 [Poly Haven](https://polyhaven.com/)，该站[素材许可](https://polyhaven.com/license)为 CC0。文件位于 `blender/textures/`，使用的资源已打包进工程。
+
+| 资源 | 用途 |
+| --- | --- |
+| [Kloofendal 48d Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | 4K HDRI 天空、日间环境照明和暮色调色 |
+| [Asphalt 02](https://polyhaven.com/a/asphalt_02) | 沥青路面颜色与粗糙度 |
+| [Concrete Wall 007](https://polyhaven.com/a/concrete_wall_007) | 混凝土和建筑立面纹理 |
+| [Pavement 03](https://polyhaven.com/a/pavement_03) | 步道铺装 |
+| [Rock Face 03](https://polyhaven.com/a/rock_face_03) | 石材纹理 |
+
+`blender/Site.blend` 是基于同一校园底图建成的 Blender 场地库，包含基础建筑、道路、Cycles 材质和植栽定位点。`models/HBUT-Map.glb` 由加入 Blender 地标细节后的网页导出。Blender 局部坐标相对网页平面旋转到 Z 轴向上，单位为米。`panoramas/views.json` 与 `panoramas/dusk/views.json` 记录机位，坐标相同便于原地切换两组光照。
+
 ## 软件与标准
 
-网页运行代码使用 [Three.js](https://threejs.org/) 和 [Lucide](https://lucide.dev/)，打包使用 [esbuild](https://esbuild.github.io/)。开发验证使用 [Playwright](https://playwright.dev/)、[axe-core](https://github.com/dequelabs/axe-core) 和 [glTF Validator](https://github.com/KhronosGroup/glTF-Validator)。各软件的许可文本在 `licenses/` 内。静态三维模型采用 [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) 二进制格式。视频重新编码可使用另行安装的 [FFmpeg](https://ffmpeg.org/)，项目中不含编码器。
+网页使用 [Three.js](https://threejs.org/)、[Lucide](https://lucide.dev/) 和随 Three.js 提供的 [fflate 0.8.2](https://github.com/101arrowz/fflate/tree/v0.8.2)，由 [esbuild](https://esbuild.github.io/) 打包。开发验证使用 [Playwright](https://playwright.dev/)、[axe-core](https://github.com/dequelabs/axe-core) 和 [glTF Validator](https://github.com/KhronosGroup/glTF-Validator)。各软件的许可文本在 `licenses/` 内。静态三维模型采用 [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) 二进制格式。分块拼接、WebP 与视频编码使用另行安装的 [FFmpeg](https://ffmpeg.org/)，项目中不含编码器。
 

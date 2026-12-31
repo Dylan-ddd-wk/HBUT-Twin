@@ -1,4 +1,5 @@
 import {CampusView,site} from './scene.js';
+import {openTour,cameraFor} from './immersive.js';
 import {geoJSON,sketch} from './geo.js';
 import {Ruler} from './measure.js';
 import {campusGLB} from './exporter.js';
@@ -13,13 +14,11 @@ import {$,$$,icon,mini,btn,hh,photo,help,about,sourcesInfo,toast,download,closeM
 import {modes,overview,findPlaces,detail,directions,tourList,tourPane,tourPlayer,walkPlayer} from './panels.js';
 import {shell,Controls} from './controls.js';
 
-shell();
 const s={mode:'home',query:'',category:'featured',selected:'',collapsed:false,big:false,
   touring:false,tourIndex:0,stop:0,playing:false,ended:false,timer:null,
   walking:false,walkPlay:false,fraction:0,walkId:0,walkTime:0,walkLength:0,street:false,rate:1};
 const route={from:'gate',to:'lib',result:null};
-const paths=network(site,places),markers=new Markers(),ruler=new Ruler(site);
-const monitor=new Monitor(renewMonitor);
+let paths,markers,ruler,monitor;
 const panel=$('#pane'),keyword=$('#keyword'),player=$('#player'),legend=$('#legend'),side=$('#side'),stage=$('#stage');
 const small=()=>matchMedia('(max-width:760px) and (orientation:portrait),(max-width:540px)').matches;
 let controls=null,view=null,oldScroll=0,hovered='',overlay=[0,0,0,0],lastSmall=small();
@@ -227,7 +226,6 @@ function playTime(){
   const b=$('.play-time');b.title=monitor.play?'暂停回放':'播放全天';b.setAttribute('aria-label',b.title);
   b.innerHTML=icon(monitor.play?'Pause':'Play');
 }
-setInterval(()=>monitor.follow(),30000);
 
 // 漫游按站切换。手动旋转、缩放或离开页面时暂停。
 function startTour(i){
@@ -338,13 +336,23 @@ async function saveGLB(){
     show('准备校园三维模型…');
     await new Promise(r=>setTimeout(r,50));
     const blob=await campusGLB(view,site,show);
-    download(blob,'湖北工业大学校园模型.glb');
+    download(blob,'湖北工业大学校园模型·Blender精细版.glb');
     show('已生成 GLB，文件大小 '+(blob.size/1048576).toFixed(1)+' MB。')
   }catch(err){console.error(err);show('未能生成模型，请在内存充足的电脑上重试。')}
   finally{writingModel=false;if(button)button.disabled=false}
 }
+let panorama;
+function immersive(id,initial='sphere'){
+  if(view){manual();view.stop();controls.clear();if(monitor.play)playTime()}
+  const focus=document.activeElement;
+  panorama=openTour({id,initial,canModel:!view||!!view.renderer,
+    showMap:start,exitFocus:focus?.matches('button')?focus:null,
+    showPlace:place=>{toMode('home');visit(place)}
+  });
+}
 function action(key,val){
   switch(key){
+    case 'immersive':immersive(val||cameraFor(current()||null));break;
     case 'glb':saveGLB();break;
     case 'measure':
       if(s.mode==='measure'){action('measureEnd');return}
@@ -495,8 +503,15 @@ function bindUI(){
 // Static links from the offline quick guide. Only known views and bundled IDs
 // are accepted. A link never opens a sensor feed or starts a file download.
 function followBookmark(){
+  if($('#dialog').open&&$('#dialog').classList.contains('panorama'))panorama?.close();
   const [mode,a,b]=location.hash.slice(1).split('/');
   const valid=id=>Boolean(id)&&Object.hasOwn(byId,id);
+  if(['360','render','dusk','compare','360dusk','360compare'].includes(mode)){
+    if($('#dialog').open)closeModal();
+    immersive(a,mode==='render'?'photo':mode==='360'?'sphere':mode);
+    return
+  }
+  start();
   switch(mode){
     case 'place':
       if(valid(a)){toMode('home');visit(a)}break;
@@ -519,6 +534,13 @@ function followBookmark(){
   }
 }
 function start(){
+  // Let panoramas open without a hidden map, a second WebGL context or a
+  // weather request. Build the map once, when the visitor actually needs it.
+  if(view)return;
+  shell();
+  paths=network(site,places);markers=new Markers();ruler=new Ruler(site);
+  monitor=new Monitor(renewMonitor);
+  setInterval(()=>monitor.follow(),30000);
   $('#searchWrap').hidden=false;padding();
   view=new CampusView($('#scene'),{
     caption:()=>{
@@ -544,12 +566,11 @@ function start(){
   });
   controls=new Controls(view,locate,home);
   bindUI();refresh();view.reframe(true);view.home(0);
-  window.addEventListener('hashchange',followBookmark);
-  if(location.hash)followBookmark();
   if(!view.renderer)fallback();
   requestAnimationFrame(()=>{
     $('#progress').classList.add('ready');
     setTimeout(()=>$('#progress').hidden=true,350)
   })
 }
-requestAnimationFrame(()=>requestAnimationFrame(start));
+window.addEventListener('hashchange',followBookmark);
+if(location.hash)followBookmark();else immersive('gate');

@@ -4,7 +4,7 @@ import * as T from 'three';
 export function skyDome(){
   const shader=new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,fog:false,
-    uniforms:{horizon:{value:new T.Color()},sun:{value:new T.Vector3()},sunHeight:{value:0}},
+    uniforms:{horizon:{value:new T.Color()},sun:{value:new T.Vector3()},sunHeight:{value:0},skyImage:{value:null},skyDusk:{value:null}},
     vertexShader:`
       varying vec3 direction;
       void main(){
@@ -17,6 +17,7 @@ export function skyDome(){
       uniform vec3 horizon;
       uniform vec3 sun;
       uniform float sunHeight;
+      uniform sampler2D skyImage,skyDusk;
       float hash(vec2 p){
         vec3 q=fract(p.xyx*vec3(.1031,.1013,.0973));
         q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
@@ -38,12 +39,19 @@ export function skyDome(){
           float veil=noise(p)*.47+noise(p*1.84)*.28+noise(p*4.3)*.17+noise(p*8.)*.08;
           float clouds=smoothstep(.48,.69,veil)*smoothstep(.025,.17,up);
           color=mix(color,vec3(1.,.975,.939),clouds*day*.56);
+          vec2 skyPoint=vec2(.5+atan(v.x,-v.z)*.159154943,.5+asin(clamp(up,0.,1.))*.318309886);
+          vec3 fromCycles=textureLod(skyImage,skyPoint,0.).rgb;
+          color=mix(color,fromCycles,.84*smoothstep(.085,.23,up)*smoothstep(.06,.31,sunHeight));
           color+=vec3(.65,.48,.32)*pow(sunCos,32.)*day;
           color+=vec3(1.,.85,.65)*smoothstep(.99967,.99983,sunCos)*day;
         }else if(day<.2){
+          vec2 skyPoint=vec2(.5+atan(v.x,-v.z)*.159154943,.5+asin(clamp(up,0.,1.))*.318309886);
+          vec3 lateSky=textureLod(skyDusk,skyPoint,1.).rgb;
+          float afterSunset=smoothstep(-.33,-.05,sunHeight);
+          color=mix(color,lateSky*(.21+.64*afterSunset),.74*smoothstep(.1,.32,up));
           vec2 pos=vec2(atan(v.x,v.z),asin(clamp(v.y,-1.,1.)))*203.;
           float star=step(.994,hash(floor(pos)))*(1.-smoothstep(.03,.22,length(fract(pos)-.5)));
-          color+=star*.45*smoothstep(.018,.284,up);
+          color+=star*.39*smoothstep(.018,.284,up)*(1.-.85*afterSunset);
         }
         gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>

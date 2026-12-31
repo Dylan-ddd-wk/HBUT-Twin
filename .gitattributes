@@ -1,0 +1,7 @@
+# Preserve exact delivery bytes for SHA256SUMS.txt on all platforms.
+* -text
+dist/*.html binary
+*.blend binary
+*.glb binary
+*.hdr binary
+*.mp4 binary

@@ -1,0 +1,412 @@
+{
+  "version": "5.3.1",
+  "engine": "CYCLES",
+  "objects": 8476,
+  "materials": 169,
+  "images": 66,
+  "packed": 66,
+  "missing": [],
+  "markers": {
+    "library": 1,
+    "axis": 26,
+    "gate": 51,
+    "first": 76,
+    "electric": 101,
+    "river": 126,
+    "field": 151,
+    "aerial": 176
+  },
+  "evening": {
+    "library": 201,
+    "axis": 226,
+    "gate": 251,
+    "first": 276,
+    "electric": 301,
+    "river": 326,
+    "field": 351,
+    "aerial": 376
+  },
+  "panoramas": [
+    "gate",
+    "first",
+    "electric",
+    "axis",
+    "library",
+    "river",
+    "field",
+    "aerial"
+  ],
+  "sequence": {
+    "fps": 25,
+    "start": 1,
+    "end": 600,
+    "camera": "漫游 · 主摄影机",
+    "cuts": {
+      "01 aerial  南湖 · 校园鸟瞰": 1,
+      "02 gate  东门 · 初见": 76,
+      "03 first  教一楼 · 晨曦路": 151,
+      "04 electric  电气楼 · 北翼": 226,
+      "05 axis  广场 · 校训石": 301,
+      "06 field  中区操场 · 华灯初上": 376,
+      "07 river  巡司河 · 柳岸": 451,
+      "08 library  图书馆 · 晚自习": 526
+    }
+  },
+  "details": {
+    "图书馆 · 玻璃单元与铝合金竖梃": {
+      "triangles": 35832,
+      "verts": 23888,
+      "mats": 13
+    },
+    "图": {
+      "triangles": 15840,
+      "verts": 9900,
+      "mats": 1
+    },
+    "书": {
+      "triangles": 11264,
+      "verts": 7040,
+      "mats": 1
+    },
+    "馆": {
+      "triangles": 18328,
+      "verts": 11450,
+      "mats": 1
+    },
+    "L I B R A R Y": {
+      "triangles": 19688,
+      "verts": 12310,
+      "mats": 1
+    },
+    "图书馆 · 门厅、雨篷与台阶": {
+      "triangles": 5400,
+      "verts": 4672,
+      "mats": 13
+    },
+    "校训石 · 自然石面": {
+      "triangles": 260,
+      "verts": 132,
+      "mats": 1
+    },
+    "厚德博学  求实创新": {
+      "triangles": 92572,
+      "verts": 57950,
+      "mats": 1
+    },
+    "草坪与收边": {
+      "triangles": 60,
+      "verts": 40,
+      "mats": 2
+    },
+    "草叶": {
+      "triangles": 800,
+      "verts": 2400,
+      "mats": 4
+    },
+    "广场 · 铺装与庭院灯": {
+      "triangles": 6684,
+      "verts": 4008,
+      "mats": 10
+    },
+    "工业文化长廊 · 群像示意": {
+      "triangles": 5640,
+      "verts": 3420,
+      "mats": 5
+    },
+    "湖 北 工 业 大 学": {
+      "triangles": 44824,
+      "verts": 28050,
+      "mats": 1
+    },
+    "东门 · 石构、题字与瓦作": {
+      "triangles": 17184,
+      "verts": 12892,
+      "mats": 6
+    },
+    "南李路、厚德桥与晨曦路 · 路面与标线": {
+      "triangles": 4326,
+      "verts": 2684,
+      "mats": 9
+    },
+    "电气楼 · 黄杨": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "电气楼 · 黄杨.001": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "电气楼 · 黄杨.002": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "电气楼 · 黄杨.005": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "电气楼 · 灌木.001": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "电气楼 · 香樟": {
+      "triangles": 35816,
+      "verts": 67136,
+      "mats": 6
+    },
+    "电气楼 · 香樟.001": {
+      "triangles": 35816,
+      "verts": 67136,
+      "mats": 6
+    },
+    "教一 · 幕墙与通道": {
+      "triangles": 18120,
+      "verts": 12004,
+      "mats": 20
+    },
+    "湖北工业大学": {
+      "triangles": 44824,
+      "verts": 28050,
+      "mats": 1
+    },
+    "HUBEI UNIVERSITY OF TECHNOLOGY": {
+      "triangles": 73788,
+      "verts": 46170,
+      "mats": 1
+    },
+    "电 气 楼": {
+      "triangles": 15648,
+      "verts": 9790,
+      "mats": 1
+    },
+    "ELECTRICAL BUILDING": {
+      "triangles": 45996,
+      "verts": 28780,
+      "mats": 1
+    },
+    "菖蒲": {
+      "triangles": 120,
+      "verts": 360,
+      "mats": 4
+    },
+    "滨水灌木": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "滨水灌木.002": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "滨水灌木.005": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "滨水灌木.009": {
+      "triangles": 3224,
+      "verts": 6448,
+      "mats": 5
+    },
+    "滨水林带": {
+      "triangles": 9256,
+      "verts": 18076,
+      "mats": 6
+    },
+    "滨水林带.001": {
+      "triangles": 9256,
+      "verts": 18076,
+      "mats": 6
+    },
+    "滨水林带.002": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "滨水林带.006": {
+      "triangles": 9256,
+      "verts": 18076,
+      "mats": 6
+    },
+    "滨水林带.009": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "滨水林带.012": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "垂柳": {
+      "triangles": 55788,
+      "verts": 77628,
+      "mats": 6
+    },
+    "滨水林带.020": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "垂柳.001": {
+      "triangles": 55788,
+      "verts": 77628,
+      "mats": 6
+    },
+    "滨水林带.024": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "滨水林带.030": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "垂柳.002": {
+      "triangles": 55788,
+      "verts": 77628,
+      "mats": 6
+    },
+    "滨水林带.039": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "滨水林带.046": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "滨水林带.049": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "巡司河 · 天空与树影": {
+      "triangles": 278,
+      "verts": 556,
+      "mats": 1
+    },
+    "水岸 · 青石护坡": {
+      "triangles": 15072,
+      "verts": 30144,
+      "mats": 3
+    },
+    "栈道、瓦垄与木栏杆": {
+      "triangles": 2972,
+      "verts": 2416,
+      "mats": 3
+    },
+    "城市地坪 · 远景衔接": {
+      "triangles": 480,
+      "verts": 320,
+      "mats": 3
+    },
+    "街区体量 · 示意": {
+      "triangles": 2004,
+      "verts": 1336,
+      "mats": 7
+    },
+    "街区体量 · 示意.002": {
+      "triangles": 2004,
+      "verts": 1336,
+      "mats": 7
+    },
+    "街区体量 · 示意.004": {
+      "triangles": 936,
+      "verts": 624,
+      "mats": 6
+    },
+    "街区体量 · 示意.007": {
+      "triangles": 540,
+      "verts": 360,
+      "mats": 8
+    },
+    "街区体量 · 示意.009": {
+      "triangles": 564,
+      "verts": 376,
+      "mats": 6
+    },
+    "街区体量 · 示意.011": {
+      "triangles": 2016,
+      "verts": 1344,
+      "mats": 8
+    },
+    "街区体量 · 示意.013": {
+      "triangles": 1980,
+      "verts": 1320,
+      "mats": 7
+    },
+    "街区体量 · 示意.037": {
+      "triangles": 564,
+      "verts": 376,
+      "mats": 7
+    },
+    "背景林": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.001": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.002": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.003": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.004": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.005": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.008": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.009": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "背景林.017": {
+      "triangles": 12656,
+      "verts": 22736,
+      "mats": 6
+    },
+    "南李路 · 街道与林地示意": {
+      "triangles": 3804,
+      "verts": 2156,
+      "mats": 7
+    },
+    "远景 · 天际线体量": {
+      "triangles": 58428,
+      "verts": 38952,
+      "mats": 5
+    },
+    "球场 · 场地设施": {
+      "triangles": 5760,
+      "verts": 4608,
+      "mats": 6
+    }
+  }
+}

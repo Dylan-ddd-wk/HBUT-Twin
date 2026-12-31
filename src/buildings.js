@@ -172,12 +172,8 @@ export class Architecture {
     k.detail(0,49,16,7,3.3,4.1,glass);
     for(let s of [-1,1])k.box(8*s,52,.45,1,3.4,4.1,marble);
     this.steps(0,52,29,13,4.2,0,19);
-    for(let j=0;j<3;j++)k.label('图书馆'[j],0,27-4.7*j,43.55,4.4,4.8,0,'#f35744',null,'KaiTi,serif');
-    k.label('L I B R A R Y',0,11,43.58,9,1.2,0,'#fff8e3');
+    // The entrance signs and motto stone use the actual sculpted Blender mesh.
     k.owner('square');
-    k.box(0,177,12,3,.78,.12,'#c9c7af');
-    k.box(0,177,11,2.6,1.41,.77,'#e8dfc7');
-    k.label('厚德博学  求实创新',0,1.61,178.33,9.8,1.16,0,'#aa3025',null,'KaiTi,serif');
   }
   first(){
     const {k}=this;
@@ -189,7 +185,7 @@ export class Architecture {
       this.block(s*29.75,429,35.4,10.6,17.7,4,'hall',{type:'ribbon',unit:false,blank:[1,3]});
       k.box(s*11.5,432,6.3,14.6,23.1,0,marble);
       k.box(s*11.5,432,5,13,.28,23.1,stone);
-      k.label(s>0?'电气楼':'教一楼',s*69,15.9,487.61,8.5,1.93,0,'#364f66');
+      if(s<0)k.label('教一楼',s*69,15.9,487.61,8.5,1.93,0,'#364f66');
       this.entry(s*69,487.6,6);
       k.detail(s*59.9,449.7,.5,8,22,0,stone);
       for(let j=0;j<6;j++)k.detail(s*69,466,12.6,.28,.16,22.68,stone);
@@ -204,8 +200,6 @@ export class Architecture {
     }
     for(let i=-3;i<4;i++)k.detail(i*2.42,452.024,.033,.05,13.3,7.1,'#c0c8bf');
     for(let i=0;i<6;i++)k.detail(0,452.025,16.95,.05,.03,8.86+1.95*i,'#c0c8bf');
-    k.label('湖北工业大学',0,15.5,452.14,13,2.6,0,'#cf880c',null,'KaiTi, STKaiti, serif');
-    k.label('HUBEI  UNIVERSITY  OF  TECHNOLOGY',0,13.43,452.14,12.4,.8,0,'#a12825');
     for(const s of [-1,1]){
       for(let j=0;j<27;j++){
         const z=420+j*1.55;

@@ -1,7 +1,19 @@
 const fs=require('fs'),{pathToFileURL}=require('url'),path=require('path'),{chromium}=require('playwright-core'),{build}=require('esbuild'),{once}=require('events'),{spawn}=require('child_process');
 (async()=>{
 fs.mkdirSync('artifacts',{recursive:true});
- const js=await build({stdin:{contents:fs.readFileSync('tools/reel.js','utf8').replace('assets/logo.png','data:image/png;base64,'+fs.readFileSync('assets/logo.png').toString('base64')),resolveDir:process.cwd()},bundle:true,format:'esm',write:false,minify:true});
+ const input=process.env.HBUT_PREVIEW?'artifacts/proof':'media';
+ const js=await build({loader:{'.gz':'binary'},plugins:[{name:'studio',setup(b){
+   b.onResolve({filter:/^campus:reflections$/},()=>({path:'reflections',namespace:'studio'}));
+   b.onLoad({filter:/.*/,namespace:'studio'},()=>{
+     const maps={};
+     for(const key of ['field','gate','river']){
+       maps[key]='data:image/webp;base64,'+fs.readFileSync(input+'/env-'+key+'.webp').toString('base64');
+       maps[key+'Dusk']='data:image/webp;base64,'+fs.readFileSync(input+'/dusk-env-'+key+'.webp').toString('base64');
+     }
+     maps.trees='data:image/webp;base64,'+fs.readFileSync('media/trees.webp').toString('base64');
+     return {contents:'export default '+JSON.stringify(maps),loader:'js'}
+   });
+ }}],stdin:{contents:fs.readFileSync('tools/reel.js','utf8').replace('assets/logo.png','data:image/png;base64,'+fs.readFileSync('assets/logo.png').toString('base64')),resolveDir:process.cwd()},bundle:true,format:'esm',write:false,minify:true});
  fs.writeFileSync('artifacts/movie.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body,main{height:100%;width:100%;overflow:clip;margin:0}#movie{display:none}</style><main><canvas class="webgl"></canvas><canvas class="flat" hidden></canvas></main><canvas id="movie" width="1920" height="1080"></canvas><script type="module">'+js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')+'</script></html>');
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});let proc;
  try{

@@ -56,7 +56,6 @@ export function bridges(k,site){
   k.detail(x,z,17.78,1.64,.24,9.71,'#93705c');
   for(const s of [-1,1])k.add('roof',x,10.15,z+s*.43,17.4,.16,1.17,'#b5754e',0,s*.52);
   for(let i=-32;i<=32;i++)k.pipe([x+i*.267,10.5,z],[x+i*.267,9.93,z+1.04],.062,'#d29569');
-  k.label('湖  北  工  业  大  学',x,8.65,z+.551,14.48,1.64,0,'#c28823',null,'KaiTi,STKaiti,serif');
   k.label('厚德博学    求实创新',x,8.6,z-.552,14.12,1.47,PI,'#b67c2b',null,'KaiTi,STKaiti,serif');
   k.owner('metro');
   k.detail(399,662,10,4,3,.06,'#4d7891');

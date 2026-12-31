@@ -9,15 +9,20 @@ fs.mkdirSync('artifacts',{recursive:true});
  b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
  const target=pathToFileURL(path.resolve(process.env.HTML||'dist/index.html')).href;
  const base=testFeed?'http://127.0.0.1:'+server.address().port:target;
- p=await b.newPage({viewport:mobile?{width:390,height:844}:{width:1366,height:768},reducedMotion:slow?'no-preference':'reduce',locale:'zh-CN',hasTouch:mobile});
- p.setDefaultTimeout(12500);
+ p=await b.newPage({viewport:mobile?{width:390,height:844}:{width:1366,height:768},reducedMotion:slow?'no-preference':'reduce',locale:'zh-CN',hasTouch:mobile,offline:!testFeed});
+ p.setDefaultTimeout(22500);
  let errors=[],issues=[];
  p.on('pageerror',e=>{console.log('ERR',e.stack);errors.push(e.message)});
- p.on('console',m=>{if(m.type()==='error')console.log('console',m.type(),m.text().slice(0,120))});
+ p.on('console',m=>{
+   if(m.type()==='error'){
+     console.log('console',m.type(),m.text().slice(0,120));
+     if(/WebGL|Shader Error|GL_INVALID/.test(m.text()))errors.push(m.text().slice(0,240))
+   }
+ });
  if(fallback)await p.addInitScript(()=>{const c=HTMLCanvasElement.prototype,g=c.getContext;c.getContext=function(k,...rest){if(k==='webgl2')return null;return g.call(this,k,...rest)}});
  if(!testFeed)await p.context().setOffline(true);
  else await p.route('https://api.open-meteo.com/**',r=>r.fulfill({json:{current:{time:'2026-10-20T10:00',temperature_2m:22,relative_humidity_2m:61,weather_code:2,wind_speed_10m:7}}}));
- await p.goto(base);
+ await p.goto(base+'#home');
  await p.waitForSelector('#progress[hidden]',{state:'attached',timeout:32000});
  if(acc)await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
  const get=q=>p.locator(q), el=a=>get('[data-do="'+a+'"]:visible').first(),act=async a=>{const button=await get('dialog').isVisible()?get('dialog [data-do="'+a+'"]').first():el(a);await button.click();if(slow)await p.waitForTimeout(1050)},key=a=>p.keyboard.press(a);

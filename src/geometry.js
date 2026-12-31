@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {bindProbe,envSource} from './reflections.js';
 
 export function randomFrom(seed=1952){
   let value=seed>>>0;
@@ -78,7 +79,7 @@ const libraries={
 };
 // Dimensioned facade shaders give glazing, masonry joints, and roof edges
 // different responses without individual texture files or more draw calls.
-function finish(mat,kind) {
+function finish(mat,kind,probes) {
   const glass=kind==='pane'||kind==='lit';
   if(!glass&&kind!=='mass'&&kind!=='roof')return;
   mat.customProgramCacheKey=()=>kind;
@@ -113,6 +114,20 @@ function finish(mat,kind) {
       diffuseColor.rgb*=baseShade-detail*fade*.14;
     `;
     shader.fragmentShader=vars+shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n'+expression);
+    if(glass&&probes){
+      bindProbe(shader,probes,'field');
+      shader.fragmentShader=envSource+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        vec3 n=inverseTransformDirection(normal,viewMatrix);
+        vec3 gaze=normalize(vSite-cameraPosition);
+        vec3 reflected=reflect(gaze,n);
+        reflected.y+=.164-.11*vLocal.y;
+        float shine=1.-abs(dot(n,gaze));
+        vec3 sky=reflectionMap(normalize(reflected),1.6);
+        float cutout=smoothstep(.01,.075,min(windowEdge.x,windowEdge.y))*(1.-.72*panel);
+        outgoingLight=mix(outgoingLight,sky*vec3(.71,.85,.94),max(.42,daylight)*(.36+.24*shine)*cutout);
+        #include <opaque_fragment>
+      `)
+    }
   };
 }
 // All static parts of one kind use one instanced draw. A small parallel array
@@ -170,7 +185,7 @@ export class Kit {
   compile(){
     for(const [kind,g] of Object.entries(this.groups)){
       const [geo,material,cast,receive]=libraries[kind]();
-      finish(material,kind);
+      finish(material,kind,this.probes);
       const mesh=new THREE.InstancedMesh(geo,material,g.owners.length);
       mesh.name=kind;mesh.instanceMatrix.array.set(g.matrices);
       mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(g.colors),3);
@@ -185,6 +200,7 @@ export class Kit {
   }
   setView({active=this.active,hover=this.hover,day=this.day,colors=this.colors}={}){
     this.active=active;this.hover=hover;this.day=day;this.colors=colors;
+    this.refreshDetails?.();
     const pick=new THREE.Color(0x398cff),hoverC=new THREE.Color(0x65c5ff);
     const warm=new THREE.Color(0xffce77);
     const scratch=new THREE.Color();

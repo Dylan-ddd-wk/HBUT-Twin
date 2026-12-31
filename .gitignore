@@ -3,3 +3,6 @@ artifacts/
 *.log
 Thumbs.db
 .DS_Store
+__pycache__/
+*.blend[0-9]
+*.pending

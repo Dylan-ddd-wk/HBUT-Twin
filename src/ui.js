@@ -55,6 +55,7 @@ export function photoSource(p){
 }
 export function help(noGPU){
   const mouse=[
+    ['Orbit','全景漫游','点地图右侧的全景按钮。拖动环顾，滚轮或双指缩放。切换全景或定帧后，可在原地查看日景、暮色，或拖动分界线对比。Home 复位，Page Up / Down 换地点，I 隐藏界面，Esc 返回。'],
     ['Move','平移','按住左键拖动，或用方向键。'],
     ['Orbit','旋转视角','按住右键或 Shift 加左键拖动。A、D 旋转，W、S 调整俯仰。'],
     ['ZoomIn','缩放','滚轮围绕指针位置缩放，也可以按 + 或 −。'],
@@ -79,6 +80,7 @@ export function about(){
 export function sourcesInfo(count,treeCount){
   modal('数据与模型说明',`
     <p class="notice">本项目为独立制作的校园三维示意模型，供学习与展示使用。没有接入学校内部系统。</p>
+      <h2>全景与日暮对比</h2><p>8 个地点的日景和暮色使用 Blender Cycles 离线渲染，全景与定帧均可拖动分界线对比。窗灯、街灯和校外街景均为示意。环境光与部分材质来自 <a href="https://polyhaven.com/" target="_blank" rel="noreferrer">Poly Haven</a>。三维地图使用轻量模型，日照与图层调整只作用于地图。</p>
     <h2>空间范围与精度</h2><p>以湖北工业大学南李路校园为主体，整理 ${count} 个地点。参考 ${ext('map')} 与 ${ext('osm')} 的道路、河道和建筑轮廓，在局部米制坐标中重建。周边浅色体块只表示环境。模型含约 ${fmt(treeCount)} 株示意树木，位置为程序生成。</p>
     <p>部分层高、屋顶、立面、景观及步道依据照片或校园示意图估算。教学楼按建筑群建模。新建项目、楼间关系与现场可能有差异，未进行实地测绘。比例尺为画面中心附近的估算值。</p>
     <h2>路线和运行数据</h2><p>路线连接步道上的参考点，步行时间按 75 米/分钟估算，未考虑门禁、临时封闭与无障碍条件。出行请结合现场标识。</p>
@@ -91,7 +93,7 @@ export function sourcesInfo(count,treeCount){
     <p>地理数据由 ${ext('osm')} 贡献，本地整理后的空间数据库按 <a target="_blank" rel="noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。渲染采用 Three.js，界面图标采用 Lucide。</p>
     <p>可下载局部米制建模底图，或导出带经纬度的 GeoJSON，在地理信息软件中查看。图中部分小路采用描述性名称。</p>
     <h2>导出模型</h2>
-    <p>GLB 保留按地点分组的建筑、道路、绿化和标识。导出静态日景，不包含校外配景、动态数据与网页控件。建议在电脑上生成。</p>
+    <p>GLB 保留按地点分组的建筑、道路、绿化、标识和 Blender 地标细节。仅导出静态日景，省略部分远景、动态数据和网页控件。建议在电脑上生成。</p>
     <div class="btnrow">${btn('glb','三维模型 GLB','Box','primary')}${btn('geo','建模底图','Download','soft')}${btn('geojson','GeoJSON','Download','soft')}</div>
     <div id="exportStatus" class="small" role="status"></div>`,'wide');
 }

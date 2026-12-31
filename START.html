@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>湖北工业大学数字孪生校园 · 图文指南</title>
+<title>湖北工业大学数字孪生校园 · Blender 版使用指南</title>
 <style>
 :root{font:16px/1.75 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#172e49;background:#fff;--blue:#1057ca;--edge:#d9e2ed}
 *{box-sizing:border-box}
@@ -45,6 +45,18 @@ figcaption:before{content:"";display:inline-block;vertical-align:middle;width:4p
 .linkrow a{font-size:15px;font-weight:600}
 .note{font-size:13px;color:#516e87;margin-top:15px}
 .resource{background:#f3f7fb}
+.film{border-top:1px solid #2d4c67;background:#0c243b;color:white}
+.film .spread {border:0}
+.film .kicker,.film .linkrow a{color:#add7ff}
+.film .kicker:before {background:#96cdff}
+.film p,.film figcaption{color:#d5e3f3}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#051c31;border-radius:10px}
+.film a:hover{color:white}
+.jump{margin-inline-start:16px;font-size:15px}
+.spotlist{display:flex;flex-wrap:wrap;gap:10px 18px;padding-block:17px 6px}
+.spotlist a{font-size:15px;font-weight:600}
+.intro h1{font-size:clamp(32px,3vw,48px)}
+.intro .open{padding-inline:18px}
 footer{padding:50px 0 36px}
 footer p{font-size:14px}
 footer p+p{margin-top:15px}
@@ -56,6 +68,7 @@ code{font:500 .91em Consolas,monospace;overflow-wrap:anywhere;color:#153f6d}
  footer{padding-block:30px}
 }
 @media(max-width:432px){nav>span{display:none}}
+@media(max-width:360px){.jump{display:inline-block;margin:15px 0 0 5px}}
 @media print{
  @page{size:A4 landscape;margin:13mm}
  :root{print-color-adjust:exact}
@@ -70,19 +83,58 @@ code{font:500 .91em Consolas,monospace;overflow-wrap:anywhere;color:#153f6d}
 </style>
 </head>
 <body>
-<nav aria-label="项目入口"><img src="assets/logo.png" alt="湖北工业大学"><span>数字孪生校园使用指南</span><a href="dist/index.html">进入校园 ↗</a></nav>
+<nav aria-label="项目入口"><img src="assets/logo.png" alt="湖北工业大学"><span>数字孪生校园 · Blender 版</span><a href="dist/index.html#home">打开三维地图 ↗</a></nav>
 <header class="intro">
 <div class="spread">
  <div><div class="kicker">武汉 · 南李路校园</div>
- <h1>从东门出发，<br>走进三维湖工大</h1>
- <p>在地图上找一栋楼，沿着晨曦路看校园，再切换到运行监测，观察楼宇数据随时段变化。</p>
- <a class="open" href="dist/index.html">打开数字校园</a>
- <p class="note">进入网页后可离线使用。返回本页请按浏览器后退键。图片也可以点击，直接打开对应场景。</p>
+ <h1>从东门出发，<br>走进湖工大</h1>
+ <p>从八个位置环顾校园，拖动分界线看路灯和窗灯亮起。进入三维地图，还能沿晨曦路漫游、查看建筑和模拟用电情况。</p>
+ <a class="open" href="dist/index.html">进入全景</a><a class="jump" href="renders/index.html">浏览 4K 影集</a>
+ <p class="note">请先完整解压。双击 dist/index.html 可离线浏览。内存有限的设备可以打开<a href="dist/mobile.html">轻量版网页</a>。</p>
  </div>
- <figure><a href="dist/index.html"><img src="guide/home.jpg" alt="打开三维校园总览"></a></figure>
+ <figure><a href="dist/index.html#360/gate"><img src="guide/panorama.jpg" alt="从东门进入校园全景"></a></figure>
 </div>
 </header>
 <main>
+<section class="spread">
+ <div><div class="kicker">全景　/　6K</div>
+ <h2>选一个机位，转身看看</h2>
+ <p>按住画面拖动，滚轮或双指缩放。点图钉显示周边机位和方位图，黄色扇形随视角转动。点“实景”可查看校方参照照片，点“定位”在地图上找到这栋楼。</p>
+ <div class="spotlist">
+  <a href="dist/index.html#360/gate">东门</a><a href="dist/index.html#360/first">教一楼</a><a href="dist/index.html#360/electric">电气楼</a><a href="dist/index.html#360/axis">图书馆广场</a>
+  <a href="dist/index.html#360/library">图书馆</a><a href="dist/index.html#360/river">巡司河畔</a><a href="dist/index.html#360/field">中区操场</a><a href="dist/index.html#360/aerial">校园鸟瞰</a>
+ </div>
+ <p class="note">按 I 隐藏或恢复控件，Home 复位，Esc 逐层返回。按 Page Up 和 Page Down 换地点。</p>
+ </div>
+ <figure><a href="dist/index.html#360dusk/river"><img src="guide/river.jpg" alt="查看巡司河畔暮色全景"></a><figcaption>全景与定帧由 Blender Cycles 根据模型渲染，灯光为演示设计。</figcaption></figure>
+</section>
+<section class="spread">
+ <div><div class="kicker">光照　/　日景与暮色</div>
+ <h2>在同一位置对比光影</h2>
+ <p>先选“全景”或“定帧”，再点“对比”。滑动中央分界线，左边为日景，右边为暮色。全景中可继续转动镜头，定帧下可双击放大细节。</p>
+ <div class="linkrow"><a href="dist/index.html#360compare/library">全景对比</a><a href="dist/index.html#compare/axis">定帧对比</a><a href="renders/index.html">全部 4K 原图</a></div>
+ <p class="note">全景对比可以保存当前视角。单一光照下保存的是完整全景图。日景和暮色原始全景分别放在 panoramas 和 panoramas/dusk 文件夹内。</p>
+ </div>
+ <figure><a href="dist/index.html#compare/axis"><img src="guide/compare.jpg" alt="打开图书馆广场日暮对比"></a><figcaption>广场正对图书馆，校训石位于校园中轴线上。</figcaption></figure>
+</section>
+<div class="film">
+<section class="spread">
+ <div><div class="kicker">漫游　/　24 秒</div>
+ <h2>从日间鸟瞰到暮色书窗</h2>
+ <p>相机沿模型中的八条轨迹移动。无声影片按每秒 25 帧渲染。打开 Blender 工程，在右上角的场景菜单切换至“02 漫游”，即可编辑这些镜头。</p>
+ <div class="linkrow"><a href="film/HBUT.mp4">打开影片</a><a href="blender/HBUT.blend" download>Blender 工程</a><a href="models/HBUT-Map.glb" download>便携 GLB</a><a href="blender/README.md">渲染说明</a></div>
+ </div>
+ <figure><video controls preload="none" playsinline poster="media/photo-aerial.webp" aria-label="24 秒无声校园漫游，含八个地点"><source src="film/HBUT.mp4" type="video/mp4"><track kind="captions" label="地点" srclang="zh-CN" src="data:text/vtt;charset=utf-8,WEBVTT%0D%0A%0D%0A1%0D%0A00%3A00%3A00.000%20--%3E%2000%3A00%3A02.960%0D%0A%E6%A0%A1%E5%9B%AD%E9%B8%9F%E7%9E%B0%0D%0A%0D%0A2%0D%0A00%3A00%3A03.000%20--%3E%2000%3A00%3A05.960%0D%0A%E4%B8%9C%E9%97%A8%0D%0A%0D%0A3%0D%0A00%3A00%3A06.000%20--%3E%2000%3A00%3A08.960%0D%0A%E6%95%99%E4%B8%80%E6%A5%BC%0D%0A%0D%0A4%0D%0A00%3A00%3A09.000%20--%3E%2000%3A00%3A11.960%0D%0A%E7%94%B5%E6%B0%94%E6%A5%BC%0D%0A%0D%0A5%0D%0A00%3A00%3A12.000%20--%3E%2000%3A00%3A14.960%0D%0A%E5%9B%BE%E4%B9%A6%E9%A6%86%E5%B9%BF%E5%9C%BA%0D%0A%0D%0A6%0D%0A00%3A00%3A15.000%20--%3E%2000%3A00%3A17.960%0D%0A%E4%B8%AD%E5%8C%BA%E6%93%8D%E5%9C%BA%0D%0A%0D%0A7%0D%0A00%3A00%3A18.000%20--%3E%2000%3A00%3A20.960%0D%0A%E5%B7%A1%E5%8F%B8%E6%B2%B3%E7%95%94%0D%0A%0D%0A8%0D%0A00%3A00%3A21.000%20--%3E%2000%3A00%3A23.960%0D%0A%E5%9B%BE%E4%B9%A6%E9%A6%86%0D%0A%0D%0A"></video><figcaption>鸟瞰、东门、教一楼、电气楼、图书馆广场、中区操场、巡司河畔、图书馆。</figcaption></figure>
+</section>
+</div>
+<section class="spread">
+ <div><div class="kicker">地图　/　实时三维</div>
+ <h2>离开固定机位，自由浏览</h2>
+ <p>点击右上角的“三维地图”进入校园总览。全景中的地标在地图上也能找到，详细面板中的全景入口会带你回到对应的机位。</p>
+ <div class="linkrow"><a href="dist/index.html#home">校园总览</a><a href="dist/index.html#place/electric">定位电气楼</a></div>
+ </div>
+ <figure><a href="dist/index.html#home"><img src="guide/home.jpg" alt="进入可自由转动和缩放的三维校园地图"></a><figcaption>地图使用精简几何和实时光照，画面与离线渲染略有区别。</figcaption></figure>
+</section>
 <section class="spread">
  <div><div class="kicker">01　校园总览</div>
  <h2>找建筑，看实景</h2>
@@ -160,7 +212,7 @@ code{font:500 .91em Consolas,monospace;overflow-wrap:anywhere;color:#153f6d}
 <div class="resource">
 <footer>
  <h2>模型范围与资料</h2>
- <p>适合在较新的 Edge 或 Chrome 中运行。打开项目请先完整解压。支持 WebGL 2 时可浏览三维校园，缺少图形加速时自动进入二维地图。建议在电脑上生成 GLB。移动设备可用触控操作查看。</p>
+ <p>推荐使用较新的 Edge 或 Chrome。支持 WebGL 2 可浏览三维地图与全景，缺少图形加速时可看高清定帧和二维地图。移动设备可触控操作。网页只在打开地图时构建完整三维场景。</p>
  <p>本项目独立制作，基于<a href="https://www.hbut.edu.cn/xyfw/xydt.htm">校方校园地图</a>、<a href="https://www.hbut.edu.cn/xxgk/xxjj.htm">学校简介</a>、学校建筑影像和开放地理数据重建，未经实地测绘。校园监测未连接校内系统。使用外部数据前请核实授权，只导入匿名汇总信息。</p>
  <p>空间数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，按 ODbL 1.0 提供。联网天气由 <a href="https://open-meteo.com/">Open-Meteo</a> 提供。校名图样、校徽和实景照片归相应权利人。对外展示前请核实授权。完整出处见 <a href="SOURCES.md">SOURCES.md</a>。</p>
  <div class="linkrow"><a href="README.md">开发和接口说明</a><a href="data/places.csv" download>地点坐标表</a><a href="data/routes.csv" download>路线估算表</a><a href="data/campus.geojson" download>校园 GeoJSON</a></div>

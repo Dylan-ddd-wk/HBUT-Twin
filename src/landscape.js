@@ -106,7 +106,7 @@ export function plant(k,g,site){
       k.detail(sign*45,z,1.2,41,1.08,.08,'#638f36');
       for(let i=0;i<6;i++)k.add('leaves',sign*37,1.25,z-18+i*7,1.64,1.14,1.66,'#70983e');
     }
-    k.detail(sign*11.7,497,1.25,55,.76,.05,'#678f44');
+    k.detail(sign*11.7,497,1.25,55,.12,.05,'#828575');
     for(let i=0;i<13;i++)k.add('leaves',sign*15.6,1.5,461.1+i*6.23,2.17,1.62,2.22,i%3===0?'#629048':'#8bb256');
   }
   for(let j=0;j<16;j++){

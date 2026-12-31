@@ -82,6 +82,15 @@ function documentBuilder(){
     }
     return {attributes:{POSITION:positions(xyz),NORMAL:accessor(normals,3),COLOR_0:accessor(col,4,{normalized:true})},indices:accessor(indices,1),material:mat};
   }
+  function refined(geometry,origin){
+    const a=geometry.attributes;
+    const xyz=a.position.array.slice();
+    for(let v=0;v<xyz.length;v+=3){
+      xyz[v]-=origin.x;xyz[v+1]-=origin.y;xyz[v+2]-=origin.z;
+    }
+    return {attributes:{POSITION:positions(xyz),NORMAL:accessor(a.normal.array,3),
+      COLOR_0:accessor(a.color.array,4,{normalized:true})},material:baseMat};
+  }
   const cache=new Map();
   async function plane(m,sign,name,origin,parent){
     let mat=cache.get(m.material.map.image);
@@ -108,7 +117,7 @@ function documentBuilder(){
     const block=new Uint32Array([bytes,0x004e4942]);
     return new Blob([head,json,blanks,block,...chunks],{type:'model/gltf-binary'})
   }
-  return {gltf,baseMat,glassMat,plantMat,metalMat,baked,mesh,addNode,plane,finish}
+  return {gltf,baseMat,glassMat,plantMat,metalMat,baked,refined,mesh,addNode,plane,finish}
 }
 export async function campusGLB(view,site,progress=()=>{}){
   const doc=documentBuilder();
@@ -152,6 +161,11 @@ export async function campusGLB(view,site,progress=()=>{}){
     for(const [material,list] of sets)primitives.push(doc.baked(list,entry.origin,material));
     doc.gltf.nodes[entry.node].mesh=doc.mesh(entry.name,primitives);
     if(++done%12===0)await new Promise(r=>setTimeout(r,0))
+  }
+  for(const mesh of view.kit.studio){
+    const {origin,node}=owner(mesh.userData.owner);
+    const geom=doc.refined(mesh.geometry,origin);
+    doc.addNode({name:mesh.name,mesh:doc.mesh(mesh.name,[geom])},node)
   }
   progress('封装地面纹理与建筑标识…');
   for(const m of view.scene.children.filter(x=>x.isMesh&&!x.isInstancedMesh&&x.material?.map)){

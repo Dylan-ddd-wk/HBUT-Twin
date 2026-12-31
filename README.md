@@ -1,10 +1,16 @@
 # 湖北工业大学 · 数字孪生校园 · Blender 版
 
+**[在线逛校园](https://dylan-ddd-wk.github.io/HBUT-Twin/)** · [图书馆广场日暮对比](https://dylan-ddd-wk.github.io/HBUT-Twin/#compare/axis) · [巡司河暮色全景](https://dylan-ddd-wk.github.io/HBUT-Twin/#360dusk/river) · [三维地图](https://dylan-ddd-wk.github.io/HBUT-Twin/#home)
+
+直接在浏览器中打开，拖动环顾四周，点击底部缩略图切换地点。右上角可进入地图，查看[从东门到图书馆的路线](https://dylan-ddd-wk.github.io/HBUT-Twin/#route/gate/lib)。网页会按设备选择清晰度，也可以手动选择[轻量画质](https://dylan-ddd-wk.github.io/HBUT-Twin/?quality=lite)或[高清画质](https://dylan-ddd-wk.github.io/HBUT-Twin/?quality=full)。
+
+[![图书馆广场与校训石，左侧为日景，右侧为暮色。点击在线拖动分界线。](guide/compare.jpg)](https://dylan-ddd-wk.github.io/HBUT-Twin/#compare/axis)
+
+## 离线下载与源文件
+
 [下载完整项目 ZIP](https://github.com/Dylan-ddd-wk/HBUT-Twin/archive/refs/heads/main.zip) · [高清单文件网页](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/dist/index.html?download=1) · [轻量单文件网页](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/dist/mobile.html?download=1) · [24 秒校园漫游](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/film/HBUT.mp4?download=1) · [Blender 工程](https://github.com/Dylan-ddd-wk/HBUT-Twin/raw/refs/heads/main/blender/HBUT.blend?download=1)
 
-**首次体验**建议下载完整项目，解压后双击 `START.html`。只想逛校园，可以单独下载一个网页，用 Edge 或 Chrome 打开。如果浏览器显示源码，请将文件另存为 `.html` 后打开。
-
-![图书馆广场与校训石，左侧为日景，右侧为暮色。两幅画面来自同一台 Blender Cycles 相机。](guide/compare.jpg)
+需要离线使用或编辑模型时，下载完整项目，解压后双击 `START.html`。也可以单独下载一个网页，用 Edge 或 Chrome 打开。如果浏览器显示源码，请将文件另存为 `.html` 后打开。
 
 在 8 个地点环顾校园，拖动分界线比较日景与暮色，或切换到三维地图规划路线。项目包含 16 张 4K 渲染图、16 张 6K 全景图，以及带有材质、相机和漫游动画的可编辑 Blender 工程。
 
@@ -134,6 +140,17 @@ npm run data
 npm run build
 ```
 
+### 构建在线版
+
+运行 `npm run build:pages`，静态网站会输出到 `artifacts/pages/`。脚本使用 `media/` 的高清原图和 `dist/mobile.html` 中的轻量图。若已运行 `npm run build:mobile`，则优先使用新生成的 `artifacts/mobile/`。更换渲染图时请同步更新两种画质。
+
+运行 `npm run check:pages`，在本机临时端口验证桌面、触屏和无 WebGL 模式。将 `PAGES_URL` 设为以斜杠结尾的网站地址，可对已部署版本执行相同检查。
+
+网站由 `gh-pages` 分支的根目录发布。更新时，将生成的网站文件连同 `.nojekyll` 一起提交到该分支。`main` 分支保留源码、离线网页及 Blender 工程。仅更新 `main` 不会更改线上内容。
+
+### 源码结构
+
+- `src/online.js` 与 `src/online.css` 提供在线入口。全景按机位读取，首次打开三维地图时才加载 Three.js 和建筑几何数据。
 - `src/places.js` 保存详情、别名、镜头、站点与参考链接。`src/site.json` 保存局部底图。`src/geo.js` 负责坐标换算、测量与地理数据导出。
 - `src/geometry.js`、`buildings.js`、`landmarks.js`、`ground.js` 和 `landscape.js` 构建场景。`scene.js` 控制交互相机、渲染与二维后备模式。`sun.js` 与 `lights.js` 控制光照。
 - `src/routes.js` 负责路网与路径，`travel.js` 控制沿路镜头和随行小地图，`atmosphere.js` 实现天空与铺装细节。`telemetry.js` 保存模拟参数及数据校验。`monitor.js` 管理监测界面、导入和轮询。`tools/feed.mjs` 是本地演示服务。

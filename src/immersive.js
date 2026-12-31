@@ -532,7 +532,8 @@ export function openTour({id=last,initial='sphere',showPlace,showMap,canModel=tr
         if(light==='compare'){saveCompare();break}
         const link=document.createElement('a');
         link.href=resource(mode==='sphere'&&light==='dusk'?'night':mode,spot.id);
-        link.download=spot.name+(mode==='sphere'?'·360全景':'')+'·'+modes[light]+(link.href.startsWith('data:image/webp')?'.webp':'.jpg');
+        // The offline data URLs and the hosted image files are both WebP.
+        link.download=spot.name+(mode==='sphere'?'·360全景':'')+'·'+modes[light]+'.webp';
         link.click();
         break
       }

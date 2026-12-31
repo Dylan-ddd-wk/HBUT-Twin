@@ -7,6 +7,8 @@
     "demo": "node tools/feed.mjs",
     "data": "node tools/export-data.mjs",
     "build": "node build.mjs",
+    "build:pages": "node tools/pages.mjs",
+    "check:pages": "node tools/check-pages.cjs",
     "build:mobile": "node tools/compact.mjs",
     "media": "node tools/media.mjs",
     "check:media": "node --input-type=module -e \"import {checkMedia} from './tools/quality.mjs';checkMedia(true)\"",
